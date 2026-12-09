@@ -21,10 +21,15 @@ const pick = (...names: string[]) => names.map((n) => contacts.find((c) => c.nam
 export const menuContacts = pick('Micheal', 'Joseph', 'Henko')
 export const contactSectionContacts = pick('Henko', 'Zuhardt', 'Micheal')
 export const footerContacts = pick('Henko', 'Zuhardt', 'Joseph', 'Micheal')
+// The WhatsApp choices in the quote pop-up (components/Contact).
+export const quoteContacts = pick('Henko', 'Zuhardt')
 
-// The 24/7 line is Micheal's. Quote requests still go to the depot (Joseph).
+// The quote pop-up's "Send email" option posts to Web3Forms, which forwards to the business inbox.
+// This access key is public by design; the destination address lives in the Web3Forms account, never on the page.
+export const web3formsKey = '98ed1ac0-6541-4b4d-9ee5-11630dc1f708'
+
+// The 24/7 line is Micheal's.
 export const primaryPhone = contacts[0].phone
-export const depotPhone = contacts[1].phone
 
 export const telHref = (phone: string) => `tel:+27${phone.replace(/\s/g, '').slice(1)}`
 export const waHref = (phone: string, text = '') =>
@@ -107,7 +112,8 @@ export const team: TeamMember[] = [
   { name: 'Joseph Higgins', role: 'Depot Manager & Transport Co\u2011ordinator', phone: '065 741 6172' },
   { name: 'Henko Steenkamp', role: 'Sales Representative & Driver', phone: '066 227 5515' },
   { name: 'Zuhardt Erasmus', role: 'Driver', phone: '064 682 4882' },
-  { name: 'Leighton Diedricks', role: 'Driver' },
+  { name: 'Leighton Diedericks', role: 'Driver' },
+  { name: 'Dennis Graaff', role: 'Driver' },
   { name: 'Jessica Neethling', role: 'Fuel \u2013 Attendant' },
   { name: 'Renier Kachelhoffer', role: 'Maintenance' },
 ]

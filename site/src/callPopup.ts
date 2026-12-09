@@ -10,3 +10,12 @@ export function openCallPopup(e: MouseEvent) {
   e.preventDefault()
   dialog.showModal()
 }
+
+// Let the exit animation finish before a dialog leaves the top layer. Shared by the call and quote pop-ups.
+export async function closeDialog(dialog: HTMLDialogElement) {
+  if (dialog.dataset.closing) return
+  dialog.dataset.closing = 'true'
+  await Promise.allSettled(dialog.getAnimations().map((a) => a.finished))
+  dialog.close()
+  delete dialog.dataset.closing
+}

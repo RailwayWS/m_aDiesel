@@ -30,7 +30,7 @@ There is no test suite. Append `?capture` to the URL to render every scroll-reve
 - `src/hooks.ts`: `useReveal` sets `data-revealed` once an element is in view and its images have decoded. CSS owns all motion. Also has `useActiveSection` (nav indicator), `useScrolled` and `useInView`.
 - `src/index.css`: tokens, layout and all animation. Use the three easing tokens (`--ease-out`, `--ease-in-out`, `--ease-drawer`) only. Gate hover behind `(hover: hover) and (pointer: fine)`. Every animation has a `prefers-reduced-motion` fallback. Reveal styles only apply under `html.js`.
 - `src/components/Logo.tsx`: an SVG redraw of the fleet's oval decal (navy oval, white keyline, Noto Serif lettering).
-- The contact form has no backend. It composes a WhatsApp message to the depot line (`waHref` in `data.ts`).
+- The quote form (`components/Contact.tsx`) has no backend. Once it validates, "Get pricing" opens a pop-up ("Send your quote request", styled and animated like the call pop-up via the shared `.callpop` classes and `closeDialog` in `callPopup.ts`) with three options that each send the same composed message: **Send email** POSTs JSON to Web3Forms (`web3formsKey` in `data.ts`; the destination inbox is set in the Web3Forms account, so no email address appears on the page), or **WhatsApp** Henko or Zuhardt (`quoteContacts` and `waHref` in `data.ts`). On email success the pop-up closes and a thank-you notice shows; on failure it stays open and points to WhatsApp.
 
 ## Deploying
 

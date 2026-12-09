@@ -1920,6 +1920,55 @@ a.hex:active {
   }
 }
 
+/* Quote pop-up — reuses .callpop's frame and motion; three full-width send options. */
+.quotepop__options {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+.quotepop__option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 16px;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--on-primary);
+  font: 700 18px/1.2 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out);
+}
+.quotepop__option:focus-visible {
+  outline: 2px solid var(--on-primary);
+  outline-offset: 2px;
+}
+.quotepop__option:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+.quotepop__icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.quotepop__error {
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  animation: rise 200ms var(--ease-out) both;
+}
+@media (hover: hover) and (pointer: fine) {
+  .quotepop__option:not(:disabled):hover {
+    background: rgb(255 255 255 / 0.15);
+  }
+}
+
 /* ==========================================================================
    Gallery page (/gallery/) — Night Navy throughout, so the photos carry the colour.
    The one page allowed parallax: columns drift at different speeds and each photo
@@ -2286,6 +2335,7 @@ html:has(.lightbox[open]) {
   .hero__stagger,
   .field__error,
   .notice-success,
+  .quotepop__error,
   .callpop[open] {
     animation: fade 200ms ease both;
   }

@@ -1,14 +1,5 @@
 import { contacts, telHref } from '../data'
-import { callPopupId } from '../callPopup'
-
-// Let the exit animation finish before the dialog leaves the top layer.
-async function close(dialog: HTMLDialogElement) {
-  if (dialog.dataset.closing) return
-  dialog.dataset.closing = 'true'
-  await Promise.allSettled(dialog.getAnimations().map((a) => a.finished))
-  dialog.close()
-  delete dialog.dataset.closing
-}
+import { callPopupId, closeDialog as close } from '../callPopup'
 
 export function CallPopup() {
   return (
